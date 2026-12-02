@@ -455,13 +455,16 @@ window.KitConfig = {
   var LANG_NAMES = { en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português' };
   function detectLang() { var n = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').slice(0, 2).toLowerCase(); return K.langs.indexOf(n) >= 0 ? n : 'en'; }
   K.lang = (savedLang && K.langs.indexOf(savedLang) >= 0) ? savedLang : (cfg.lang !== 'auto' ? cfg.lang : detectLang());
+  try { var qL = /[?&]lang=([a-z]{2})/.exec(location.search); if (qL && K.langs.indexOf(qL[1]) >= 0) K.lang = qL[1]; } catch (e) {}
   K.langName = function (l) { return LANG_NAMES[l] || l; };
   K.i18n = {
     add: function (d) { for (var l in d) dict[l] = Object.assign(dict[l] || {}, d[l]); },
-    set: function (l) { K.lang = l; try { localStorage.setItem(skey('lang'), l); } catch (e) {} listeners.lang.forEach(function (f) { f(l); }); },
+    set: function (l) { K.lang = l; try { localStorage.setItem(skey('lang'), l); } catch (e) {} listeners.lang.forEach(function (f) { f(l); }); try { if (global.parent && global.parent !== global) global.parent.postMessage({ qk: 'gameLang', lang: l }, '*'); } catch (e) {} },
     onChange: function (f) { listeners.lang.push(f); }
   };
   var listeners = { lang: [], meta: [] };
+  /* the host page (web portal) can switch the language of the embedded game */
+  try { global.addEventListener('message', function (ev) { var d = ev.data; if (d && d.qk === 'lang' && K.langs.indexOf(d.lang) >= 0 && d.lang !== K.lang) K.i18n.set(d.lang); }); } catch (e) {}
   K.t = function (k, vars) {
     var s = (dict[K.lang] && dict[K.lang][k]) || (dict.en && dict.en[k]) || k;
     if (vars) for (var n in vars) s = s.split('{' + n + '}').join(vars[n]);
