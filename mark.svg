@@ -1,10 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ff0d6"/><stop offset="1" stop-color="#18b39d"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff8f3c"/></linearGradient></defs>
-<g transform="rotate(-6 128 140)" stroke="#0d0a22" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
-<path d="M104 96c-18-10 16-22 0-34m48 34c18-10-16-22 0-34" fill="none" stroke-width="8" transform="translate(0 -8)"/>
-<rect x="30" y="112" width="196" height="122" rx="34" fill="url(#b)"/>
-<g transform="rotate(-10 60 108)"><rect x="22" y="74" width="212" height="52" rx="24" fill="url(#l)"/></g>
-<ellipse cx="94" cy="168" rx="17" ry="21" fill="#fff"/><ellipse cx="162" cy="168" rx="17" ry="21" fill="#fff"/>
-<circle cx="98" cy="172" r="8" fill="#0d0a22" stroke="none"/><circle cx="158" cy="172" r="8" fill="#0d0a22" stroke="none"/>
-<path d="M104 206c14 14 34 14 48 0" fill="#ff5fa2" stroke-width="8"/>
-</g></svg>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2597"/><stop offset="1" stop-color="#150c3b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd24a" stop-opacity=".95"/><stop offset=".55" stop-color="#ff8f3c" stop-opacity=".35"/><stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></linearGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ff5dc"/><stop offset="1" stop-color="#1fc2a9"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25b7a2"/><stop offset="1" stop-color="#0e7f77"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff7a3c"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><rect width="256" height="256" rx="58"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="256" height="256" fill="url(#bg)"/>
+<circle cx="128" cy="112" r="120" fill="url(#glow)" opacity=".55"/>
+<polygon points="104,118 152,118 178,22 78,22" fill="url(#beam)" opacity=".55"/>
+<rect width="256" height="256" fill="url(#sh)"/>
+</g>
+<g stroke-linejoin="round" transform="translate(-15 -12) scale(1.11)">
+<polygon points="128,100 192,134 128,168 64,134" fill="#120a2e"/>
+<ellipse cx="128" cy="134" rx="36" ry="15" fill="#ffd24a" opacity=".85"/>
+<polygon points="64,134 128,168 128,232 64,198" fill="url(#fl)"/>
+<polygon points="192,134 128,168 128,232 192,198" fill="url(#fr)"/>
+<polygon points="128,168 192,134 192,142 128,176" fill="#fff" opacity=".18"/>
+<g transform="translate(128 168) skewY(-27.9)"><ellipse cx="22" cy="30" rx="8.5" ry="11" fill="#fff"/><ellipse cx="46" cy="30" rx="8.5" ry="11" fill="#fff"/><circle cx="24" cy="32" r="4.6" fill="#150c3b"/><circle cx="44" cy="32" r="4.6" fill="#150c3b"/><path d="M20 49q14 13 28 0" fill="none" stroke="#150c3b" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="rotate(-18 150 84)"><polygon points="106,76 170,50 214,72 150,98" fill="url(#lid)"/><polygon points="106,76 150,98 150,108 106,86" fill="#e8622a"/><polygon points="150,98 214,72 214,82 150,108" fill="#ff9a3c"/></g>
+</g>
+<g fill="#fff"><path d="M46 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" opacity=".9"/><path d="M212 160l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".75"/><circle cx="198" cy="52" r="3" opacity=".7"/><circle cx="64" cy="190" r="2.5" opacity=".5"/></g>
+</svg>
