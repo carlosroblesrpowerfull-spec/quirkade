@@ -754,7 +754,7 @@ window.KitConfig = {"game":"farmfizz","gameName":"Farm Fizz","accent":"#7bc043",
 
 </script>
 <script>
-/* Web game shell: shared helpers for every Quarter Games game (screens, overlay, fx, achievements, touch buttons). */
+/* Web game shell: shared helpers for every Wumpbox game (screens, overlay, fx, achievements, touch buttons). */
 var K = window.Kit, $ = function (id) { return document.getElementById(id); };
 var lowfx = document.documentElement.classList.contains('lowfx');
 var COARSE = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window;
@@ -828,11 +828,22 @@ var Q = (function () {
     function up(ev) { if (!ids[ev.pointerId]) return; delete ids[ev.pointerId]; if (Q.run && !Q.paused && def.up) def.up(pp(ev)); } sb.addEventListener('pointerup', up); sb.addEventListener('pointercancel', up);
     apply(); show('intro'); window.__q = Q;
   };
+
+  var ROT = { en: 'Rotate your phone for a bigger game', es: 'Gira el teléfono para ver el juego más grande', de: 'Dreh dein Handy für ein größeres Spiel', pt: 'Gire o celular para um jogo maior' };
+  function rotHint() {
+    var g = $('game'), el = $('rotHint');
+    if (!el) { el = document.createElement('div'); el.id = 'rotHint'; el.style.cssText = 'position:absolute;left:12px;right:12px;top:72px;z-index:6;display:none;align-items:center;gap:10px;background:#ffd24a;color:#3a2700;font:800 15px/1.25 system-ui,sans-serif;padding:12px 14px;border-radius:16px;box-shadow:0 5px 0 #b98400,0 10px 20px #0005;cursor:pointer'; el.onclick = function () { el.dataset.x = '1'; el.style.display = 'none'; }; g.appendChild(el); }
+    var port = window.innerHeight > window.innerWidth && window.innerWidth < 700 && matchMedia('(pointer:coarse)').matches;
+    el.innerHTML = '<span style="font-size:26px">\u21BB\ud83d\udcf1</span><span>' + (ROT[K.lang] || ROT.en) + '</span>';
+    el.style.display = (port && !el.dataset.x) ? 'flex' : 'none';
+  }
+  window.addEventListener('orientationchange', function () { setTimeout(rotHint, 200); });
+  window.addEventListener('resize', function () { if ($('game').classList.contains('on')) rotHint(); });
   function fit() { var g = $('game'), r = fitCanvas($('stagebox'), Q.cv, Q.W, Q.H, g.clientWidth - 12, g.clientHeight - 12, 1000); Q.cx.setTransform(r.scale, 0, 0, r.scale, 0, 0); Q.scale = r.scale; }
   function stopHero() { if (Q.hero) { Q.hero(); Q.hero = null; } }
   function startHero(id) { var cv = $(id), c = cv.getContext('2d'), run = true, t = 0, last = performance.now(); Q.hero = function () { run = false; }; var sc = cv.width / Q.W; (function f(now) { if (!run) return; var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; c.setTransform(sc, 0, 0, sc, 0, 0); c.clearRect(0, 0, Q.W, Q.H); if (Q.def.hero) Q.def.hero(c, t, dt); requestAnimationFrame(f); })(last); }
   Q.start = function (mode) {
-    Q.mode = mode; Q.paused = false; closeOv(); show('game'); fit(); Q.fx = newFx(); Q.t = 0; Q.over = false; Q.def.start(mode); Q.keys = {}; K.music.tension && K.music.tension(.2);
+    Q.mode = mode; Q.paused = false; closeOv(); show('game'); fit(); rotHint(); Q.fx = newFx(); Q.t = 0; Q.over = false; Q.def.start(mode); Q.keys = {}; K.music.tension && K.music.tension(.2);
     if (!K.save.get('tutSeen', false)) { Q.paused = true; K.save.set('tutSeen', true); K.tutorial.open(function () { Q.paused = false; }); }
     if (Q.run) Q.run.stop(); Q.run = runLoop(function (dt) { if (Q.paused) return; Q.t += dt; Q.def.step(dt); }, function (dt) { if (Q.paused) dt = 0; fxStep(Q.fx, dt); var c = Q.cx; c.save(); if (Q.fx.shake > 0) c.translate((Math.random() - .5) * Q.fx.shake * 6, (Math.random() - .5) * Q.fx.shake * 6); Q.def.draw(c, Q.t); fxDraw(c, Q.fx); c.restore(); }, Q.def.fixed || 1 / 60);
   };
