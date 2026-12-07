@@ -38,8 +38,7 @@ main{padding:0 clamp(14px,4vw,44px) 70px;max-width:1280px;margin:0 auto}
 .hv{position:relative;width:100%;max-width:470px;aspect-ratio:1.08;margin:0 auto}
 .hv .bx{position:absolute;left:20%;top:34%;width:60%;z-index:3;filter:drop-shadow(0 18px 24px #0006);animation:boxbob 1.1s ease-in-out infinite alternate}
 .hv .halo{position:absolute;left:12%;top:20%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd24a66,#ff5fa233 50%,transparent 70%);z-index:0;animation:halo 4s ease-in-out infinite alternate}
-.hv .pop{position:absolute;width:21%;aspect-ratio:1;border-radius:24%;z-index:2;border:3px solid #fff;box-shadow:0 12px 22px #0005;left:41%;top:55%;opacity:0;animation:outin 5.4s var(--d) infinite}
-@keyframes outin{0%{left:41%;top:55%;opacity:0;transform:scale(.2) rotate(-200deg);animation-timing-function:cubic-bezier(.2,1.8,.4,1)}14%{left:var(--x);top:var(--y);opacity:1;transform:scale(1.18) rotate(var(--r));animation-timing-function:ease-out}20%{transform:scale(1) rotate(var(--r))}40%{transform:scale(1.05) rotate(calc(var(--r) * -.5))}60%,70%{left:var(--x);top:var(--y);opacity:1;transform:scale(1) rotate(var(--r));animation-timing-function:cubic-bezier(.6,-.4,.8,.4)}88%,100%{left:41%;top:55%;opacity:0;transform:scale(.2) rotate(240deg)}}
+.hv .pop{position:absolute;width:21%;aspect-ratio:1;border-radius:24%;z-index:2;border:3px solid #fff;box-shadow:0 10px 20px #0005;left:39.5%;top:50%;opacity:0;will-change:transform,opacity}
 @keyframes boxbob{from{transform:scale(1.03,.97)}to{transform:translateY(-8px) rotate(2deg) scale(.98,1.03)}}
 @keyframes halo{to{transform:scale(1.08);opacity:.8}}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:30px -10px 8px;position:sticky;top:69px;z-index:5;padding:12px 10px;background:#1c1170e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:0 0 22px 22px}
@@ -136,13 +135,19 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function card(g,i){var two=g.players>1;return '<a class="card" href="#/'+g.slug+'" style="--c:'+g.color+';--i:'+Math.min(i||0,24)+'"><span class="th"><img loading="lazy" alt="" src="img/'+g.slug+'.png"><span class="badge'+(two?' two':'')+'">'+(two?'👥 '+t('players2'):t('players1'))+'</span>'+((i<8&&genre==='all'&&!query&&(location.hash||'#/')==='#/')?'<span class="ribbon">'+t('newT')+'</span>':'')+'</span><span class="t"><b>'+esc(g.name)+'</b><small>'+esc(g.tag[lang])+'</small></span></a>'}
 var EM={all:'🎈',puzzle:'🧩',arcade:'🕹️',casual:'🌈',sports:'⚽',two:'👥'};
-function heroVis(){var P=[[2,34,-12],[24,10,-5],[50,3,6],[72,12,13],[78,40,19],[0,58,-18]],o='<div class="hv"><div class="halo"></div>';CATALOG.games.slice(0,6).forEach(function(g,k){o+='<img class="pop" alt="" src="img/'+g.slug+'.png" style="--x:'+P[k][0]+'%;--y:'+P[k][1]+'%;--r:'+P[k][2]+'deg;--d:'+(k*.9)+'s">'});return o+'<img class="bx" alt="" src="box.svg"></div>'}
+function heroVis(){var P=[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],o='<div class="hv"><div class="halo"></div>';CATALOG.games.slice(0,8).forEach(function(g,k){o+='<img class="pop" alt="" src="img/'+g.slug+'.png" style="--x:'+P[k][0]+'%;--y:'+P[k][1]+'%;--r:'+P[k][2]+'deg;--d:0s">'});return o+'<img class="bx" alt="" src="box.svg"></div>'}
 function adSlot(id){return '<div class="ad" id="'+id+'"></div>'}
 function home(){
   var gs=CATALOG.games.filter(function(g){return (genre==='all'||(genre==='two'?g.players>1:g.genre===genre))&&(!query||(g.name+' '+g.tag[lang]).toLowerCase().indexOf(query)>=0)});
   var gen=['all','puzzle','arcade','casual','sports','two'].filter(function(k){return k==='all'||CATALOG.games.some(function(g){return k==='two'?g.players>1:g.genre===k})});
   $('#app').innerHTML='<section class="hero"><div><h1>'+t('h1a')+' <em>'+t('h1b')+'</em></h1><p>'+t('sub')+'</p><div class="cta"><button class="btn big" id="goG">▶ '+t('cta')+'</button><a class="btn g big" href="#/feedback">💡 '+t('fb')+'</a></div><div class="stats"><span class="stat">🎮 '+CATALOG.games.length+' '+t('gamesW')+'</span><span class="stat">🆓 '+t('freeW')+'</span><span class="stat">📱 '+t('noinst')+'</span><span class="stat">🌍 '+t('langsW')+'</span></div></div>'+heroVis()+'</section><div class="chips" id="games">'+gen.map(function(k){return '<button class="chip'+(k===genre?' on':'')+'" data-g="'+k+'"><span>'+EM[k]+'</span>'+t(k)+'</button>'}).join('')+'</div><div class="sh"><h2>'+t('allG')+'</h2><span>'+gs.length+'</span></div><div class="grid">'+gs.map(card).join('')+'</div>'+adSlot('adH');
-  var nx=6;document.querySelectorAll('.hv .pop').forEach(function(im){im.addEventListener('animationiteration',function(){var g=CATALOG.games[nx%Math.min(CATALOG.games.length,30)];nx++;im.src='img/'+g.slug+'.png'})});
+  var pops=[].slice.call(document.querySelectorAll('.hv .pop'));if(pops.length){var N=pops.length,T=9000,nx=N,ph=pops.map(function(_,k){return -1}),t0=performance.now(),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function tick(now){if(!document.querySelector('.hv')){return}
+    var e=now-t0;pops.forEach(function(im,k){var u=(e/T+k/N)%1,w=Math.floor(e/T+k/N);if(w!==ph[k]){if(ph[k]>=0){var g=CATALOG.games[nx%Math.min(CATALOG.games.length,30)];nx++;im.src='img/'+g.slug+'.png'}ph[k]=w}
+      var a=(-100+u*300+k*0)*Math.PI/180+k*0,r=Math.pow(u,.8)*47,sc=.15+Math.min(1,u*2.2)*.95,op=u<.1?u*10:(u>.86?(1-u)/.14:1);
+      var x=r*Math.cos(a+k*1.05)*1.0,y=r*Math.sin(a+k*1.05)*.78-u*10;
+      im.style.opacity=op;im.style.transform='translate('+(x*4.76).toFixed(1)+'%,'+(y*4.76).toFixed(1)+'%) scale('+sc.toFixed(3)+') rotate('+(u*540-60).toFixed(0)+'deg)'});
+    if(!rm)requestAnimationFrame(tick)})(performance.now())}
   var gg=document.getElementById('goG');if(gg)gg.onclick=function(){var c=document.getElementById('games');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
   document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){genre=b.dataset.g;home()}});
   document.title='Wumpbox – '+t('tag');document.querySelector('meta[name=description]').content=t('tag')+' '+t('sub');
